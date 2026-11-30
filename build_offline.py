@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Download every UECF Bible once and save it as data/<code>.json for the quiz app.
+"""Download every UECF Bible once and save it as Data/<code>.json for the quiz app.
 Usage:  python3 build_offline.py            (all languages, resumable)
         python3 build_offline.py hi ta fr   (only these language codes)
-Run it next to index.html, then commit the data/ folder to GitHub."""
+Run it next to index.html, then commit the Data/ folder to GitHub."""
 import json, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -104,7 +104,7 @@ def fetch_book(slug, i, known):
     return None
 
 def build(code, slug):
-    out = f"data/{code}.json"
+    out = f"Data/{code}.json"
     if os.path.exists(out):
         print(f"[skip] {code} already built"); return
     print(f"[start] {code} ({slug})")
@@ -115,7 +115,7 @@ def build(code, slug):
         print(f"[FAIL] {code}: {len(missing)} books not found - nothing saved. Check the slug/book file names."); return
     data = {"n": [r[0] if r else BOOKS[i] for i, r in enumerate(res)],
             "c": [r[1] if r else [] for r in res]}
-    os.makedirs("data", exist_ok=True)
+    os.makedirs("Data", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     print(f"[done] {code}: {os.path.getsize(out)//1024} KB" + (f", missing: {', '.join(missing)}" if missing else ""))
