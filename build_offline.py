@@ -12,7 +12,6 @@ bn|bengalibible
 gu|gujaratibible
 hi|hindibible
 sa|sanskritbible
-ne|nepalibible
 kn|kannadabible
 ml|malayalambible
 mr|marathibible
