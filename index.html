@@ -126,7 +126,7 @@ CUR=LANGS[0];
 const BOOKS="Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(",");
 const ALT={"Psalms":["psalm"],"Song of Solomon":["song-of-songs","songs"],"Revelation":["revelations"]};
 const idsOf=i=>{const n=BOOKS[i],b=n.toLowerCase().replace(/ /g,"-");return[...new Set([b,b.replace(/-/g,""),b.replace(/-/g,"_"),...(ALT[n]||[])])]};
-const why=e=>location.protocol==="file:"?" [Open the site via https/GitHub Pages or a local server, not by double-clicking the file]":e&&e.name==="TypeError"?" [Network/CORS blocked: data/"+L+".json missing and UECF refused cross-site access]":" ["+(e&&e.message||e)+"]";
+const why=e=>location.protocol==="file:"?" [Open the site via https/GitHub Pages or a local server, not by double-clicking the file]":e&&e.name==="TypeError"?" [Network/CORS blocked: Data/"+L+".json missing and UECF refused cross-site access]":" ["+(e&&e.message||e)+"]";
 const ui=()=>L==="te"?"te":"en";
 function fillLg(){const s=$("lg");for(const g of Object.keys(GR)){const og=document.createElement("optgroup");og.label=GR[g];
  LANGS.filter(l=>l.g===g).sort((a,b)=>g==="b"?0:a.e.localeCompare(b.e)).forEach(l=>og.appendChild(new Option(l.e===l.n?l.e:l.e+" — "+l.n,l.c)));s.appendChild(og)}}
@@ -157,7 +157,7 @@ async function setLang(code){const lg=LANGS.find(l=>l.c===code)||LANGS[0],x=T[co
  $("txt").dir=$("qs").dir=RTL.has(code)?"rtl":"ltr";
  try{seg=NOSP.has(code)?new Intl.Segmenter(code,{granularity:"word"}):null}catch(e){seg=null}
  $("s4").classList.add("hide");$("msg").textContent=x.load;$("go").disabled=true;
- try{if(!DB[code]){if(lg.s){try{DB[code]=await getJSON("data/"+code+".json");lg.s=""}catch(e){DB[code]={bk:[],ids:[],loc:[]}}}else DB[code]=await unz($("b-"+code).textContent.trim())}
+ try{if(!DB[code]){if(lg.s){try{DB[code]=await getJSON("Data/"+code+".json");lg.s=""}catch(e){DB[code]={bk:[],ids:[],loc:[]}}}else DB[code]=await unz($("b-"+code).textContent.trim())}
   if(L!==code)return;const bi=$("bk").value||"0";
   $("bk").replaceChildren(...BOOKS.map((n,i)=>new Option(bookName(i),i)));$("bk").value=bi;await show(true)}
  catch(e){if(L===code)$("msg").textContent=x.err+why(e)}}
